@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7월의 키토제닉 저녁식단 레시피북</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #f4fbf7;
+        }
+        .pastel-green { background-color: #e8f5e9; }
+        .pastel-blue { background-color: #e3f2fd; }
+        .pastel-yellow { background-color: #fffde7; }
+        .pastel-orange { background-color: #fff3e0; }
+        .pastel-pink { background-color: #fce4ec; }
+    </style>
+</head>
+<body class="text-gray-800 min-h-screen flex flex-col">
+
+    <!-- Header Section (Summer Pastel Theme) -->
+    <header class="relative overflow-hidden bg-gradient-to-r from-emerald-100 via-teal-50 to-cyan-100 border-b border-emerald-100 py-8 px-4 sm:px-8 text-center shadow-sm">
+        <!-- Summer Deco Elements (SVGs) -->
+        <div class="absolute top-2 left-4 opacity-20 text-emerald-600 hidden md:block">
+            <svg class="w-16 h-16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9h2a7 7 0 0 1 7-7V3m0 18a9 9 0 0 0 9-9h-2a7 7 0 0 1-7 7v2M21 12a9 9 0 0 0-9-9v2a7 7 0 0 1 7 7h2M3 12a9 9 0 0 0 9 9v-2a7 7 0 0 1-7-7H3z"/></svg>
+        </div>
+        <div class="absolute bottom-2 right-4 opacity-20 text-cyan-600 hidden md:block">
+            <svg class="w-12 h-12" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+        </div>
+
+        <div class="max-w-4xl mx-auto relative z-10">
+            <span class="inline-block bg-emerald-200/60 text-emerald-800 text-xs font-semibold px-3 py-1 rounded-full mb-3 uppercase tracking-wider">Summer Season Keto Diet</span>
+            <h1 class="text-3xl sm:text-4xl font-bold text-teal-900 tracking-tight flex justify-center items-center gap-2">
+                <i data-lucide="palm-tree" class="text-emerald-600 w-8 h-8"></i>
+                7월의 키토제닉 저녁 식단표
+                <i data-lucide="soup" class="text-emerald-600 w-8 h-8"></i>
+            </h1>
+            <p class="mt-2 text-sm sm:text-base text-teal-800 max-w-xl mx-auto font-light">
+                여름철 활력을 위한 단백질·지방 균형 식단. <strong class="font-medium">매주 금요일은 식물성 지방과 채소 중심의 디톡스 데이!</strong> (전 메뉴 40분 이내 완성)
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 w-full">
+        
+        <!-- Left Side: Calendar & Info (8 Columns) -->
+        <section class="lg:col-span-8 flex flex-col gap-6">
+            
+            <!-- 식수인원(가족수) 설정 카드 -->
+            <div class="bg-white rounded-3xl p-5 shadow-sm border border-emerald-50/60 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="p-2.5 bg-emerald-100 rounded-xl text-emerald-800">
+                        <i data-lucide="users" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold text-gray-800">식사 인원 (가족 수) 설정</h3>
+                        <p class="text-xs text-gray-500 mt-0.5">설정하신 인원수에 맞춰 레시피 재료와 장보기 수량이 실시간으로 자동 비례 계산됩니다.</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 bg-emerald-50 p-1.5 rounded-2xl border border-emerald-100">
+                    <button onclick="updateServings(-1)" class="w-10 h-10 bg-white hover:bg-emerald-100 text-emerald-800 font-bold rounded-xl flex items-center justify-center shadow-sm transition active:scale-95">
+                        <i data-lucide="minus" class="w-4 h-4"></i>
+                    </button>
+                    <span id="serving-count-display" class="text-lg font-extrabold text-teal-950 w-12 text-center">2인분</span>
+                    <button onclick="updateServings(1)" class="w-10 h-10 bg-white hover:bg-emerald-100 text-emerald-800 font-bold rounded-xl flex items-center justify-center shadow-sm transition active:scale-95">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Info Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="pastel-green p-4 rounded-2xl border border-emerald-100 flex items-center gap-3 shadow-sm">
+                    <div class="p-2.5 bg-emerald-200/50 rounded-xl text-emerald-800">
+                        <i data-lucide="zap" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xs text-emerald-800 font-bold">시간 엄수</h3>
+                        <p class="text-xs text-gray-600 mt-0.5">전체 메뉴 40분 이내 완성</p>
+                    </div>
+                </div>
+                <div class="pastel-blue p-4 rounded-2xl border border-blue-100 flex items-center gap-3 shadow-sm">
+                    <div class="p-2.5 bg-blue-200/50 rounded-xl text-blue-800">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xs text-blue-800 font-bold">키토 포커스</h3>
+                        <p class="text-xs text-gray-600 mt-0.5">고지방·고단백·최저탄수화물</p>
+                    </div>
+                </div>
+                <div class="pastel-pink p-4 rounded-2xl border border-pink-100 flex items-center gap-3 shadow-sm">
+                    <div class="p-2.5 bg-pink-200/50 rounded-xl text-pink-800">
+                        <i data-lucide="leaf" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xs text-pink-800 font-bold">금요일 디톡스</h3>
+                        <p class="text-xs text-gray-600 mt-0.5">육류 단백질 Zero & 고지방 채식</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calendar Container -->
+            <div class="bg-white rounded-3xl p-6 shadow-sm border border-emerald-50/60">
+                <div class="flex flex-col sm:flex-row justify-between items-center mb-6 gap-4">
+                    <div class="flex items-center gap-3">
+                        <button onclick="changeMonth(-1)" class="p-2 hover:bg-gray-100 rounded-full transition text-gray-400 cursor-not-allowed" disabled>
+                            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                        </button>
+                        <h2 class="text-xl font-bold text-gray-800">2026년 7월</h2>
+                        <button onclick="changeMonth(1)" class="p-2 hover:bg-gray-100 rounded-full transition text-gray-400 cursor-not-allowed" disabled>
+                            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="flex items-center gap-1"><span class="w-3.5 h-3.5 rounded bg-emerald-100 border border-emerald-200 inline-block"></span>평일/주말 키토</span>
+                        <span class="flex items-center gap-1"><span class="w-3.5 h-3.5 rounded bg-amber-100 border border-amber-200 inline-block"></span>금요 디톡스</span>
+                    </div>
+                </div>
+
+                <!-- Calendar Grid Header -->
+                <div class="grid grid-cols-7 gap-1 sm:gap-2 text-center text-xs font-semibold text-gray-500 mb-2">
+                    <div class="text-red-400">일</div>
+                    <div>월</div>
+                    <div>화</div>
+                    <div>수</div>
+                    <div>목</div>
+                    <div class="text-amber-600">금</div>
+                    <div class="text-blue-400">토</div>
+                </div>
+
+                <!-- Calendar Grid Days (July 2026 starts on Wednesday, 31 Days) -->
+                <div id="calendar-days" class="grid grid-cols-7 gap-1.5 sm:gap-3">
+                    <!-- Javascript will render the calendar cells here -->
+                </div>
+            </div>
+
+            <!-- Warning / Notice Info -->
+            <div class="bg-teal-50 border border-teal-100 rounded-2xl p-4 text-xs text-teal-900 leading-relaxed flex gap-3">
+                <i data-lucide="info" class="w-5 h-5 text-teal-600 shrink-0 mt-0.5"></i>
+                <div>
+                    <span class="font-bold">장보기 알림 시스템:</span> 주말(토/일)에 다음 한 주 동안 먹을 신선한 키토 제닉 재료들을 한 번에 구매할 수 있도록 <strong class="underline decoration-teal-300 decoration-2">1주일 전에 장보기 리스트를 자동 활성화</strong>해 드립니다. 우측의 '주간 장보기 리스트' 탭을 활용해 보세요!
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Side: Details & Shopping List (4 Columns) -->
+        <section class="lg:col-span-4 flex flex-col gap-6">
+            
+            <!-- Tab Buttons -->
+            <div class="bg-gray-100 p-1.5 rounded-2xl flex gap-1">
+                <button id="tab-recipe-btn" onclick="switchTab('recipe')" class="flex-1 py-2.5 px-3 text-sm font-semibold rounded-xl transition flex justify-center items-center gap-2 bg-white text-emerald-800 shadow-sm">
+                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                    오늘의 레시피
+                </button>
+                <button id="tab-shop-btn" onclick="switchTab('shop')" class="flex-1 py-2.5 px-3 text-sm font-semibold rounded-xl transition flex justify-center items-center gap-2 text-gray-600 hover:text-gray-900">
+                    <i data-lucide="shopping-basket" class="w-4 h-4"></i>
+                    주간 장보기
+                    <span id="shop-alert-badge" class="w-2 h-2 rounded-full bg-red-500 inline-block animate-ping"></span>
+                </button>
+            </div>
+
+            <!-- TAB 1: Recipe Detail Panel -->
+            <div id="panel-recipe" class="bg-white rounded-3xl p-6 shadow-sm border border-emerald-50/60 flex-1 flex flex-col">
+                <div id="recipe-placeholder" class="h-full flex flex-col items-center justify-center text-center py-16 text-gray-400">
+                    <div class="p-4 bg-emerald-50 rounded-full mb-4 text-emerald-500">
+                        <i data-lucide="calendar-heart" class="w-10 h-10"></i>
+                    </div>
+                    <p class="font-medium text-gray-700">식단을 선택해 주세요</p>
+                    <p class="text-xs text-gray-400 mt-1 max-w-[200px]">달력에서 드시고 싶은 날짜의 메뉴를 클릭하면 상세 조리법과 재료가 표시됩니다.</p>
+                </div>
+
+                <div id="recipe-content" class="hidden flex flex-col h-full">
+                    <!-- Dynamic Recipe Header -->
+                    <div class="border-b border-gray-100 pb-4 mb-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <span id="recipe-date" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-1 rounded">7월 1일 (수)</span>
+                            <span id="recipe-badge" class="text-xs font-semibold px-2 py-1 rounded text-amber-800 bg-amber-100">금요 디톡스</span>
+                        </div>
+                        <h2 id="recipe-title" class="text-xl font-bold text-gray-900 leading-tight">메뉴명 로딩중...</h2>
+                    </div>
+
+                    <!-- Meta info (Time, difficulty, category) -->
+                    <div class="grid grid-cols-3 gap-2 text-center mb-4">
+                        <div class="bg-gray-50 rounded-xl p-2">
+                            <i data-lucide="clock" class="w-4 h-4 text-emerald-600 mx-auto mb-1"></i>
+                            <span class="block text-[10px] text-gray-400">조리 시간</span>
+                            <span id="recipe-time" class="text-xs font-bold text-gray-700">30분</span>
+                        </div>
+                        <div class="bg-gray-50 rounded-xl p-2">
+                            <i data-lucide="gauge" class="w-4 h-4 text-blue-600 mx-auto mb-1"></i>
+                            <span class="block text-[10px] text-gray-400">난이도</span>
+                            <span id="recipe-difficulty" class="text-xs font-bold text-gray-700">중간</span>
+                        </div>
+                        <div class="bg-gray-50 rounded-xl p-2">
+                            <i data-lucide="flame" class="w-4 h-4 text-red-600 mx-auto mb-1"></i>
+                            <span class="block text-[10px] text-gray-400">키토 점수</span>
+                            <span id="recipe-keto" class="text-xs font-bold text-gray-700">★★★★★</span>
+                        </div>
+                    </div>
+
+                    <!-- 영양 성분 표시 (1인분 기준) -->
+                    <div class="bg-emerald-50/40 rounded-2xl p-4 border border-emerald-100/50 mb-5">
+                        <h3 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3 flex items-center justify-between">
+                            <span class="flex items-center gap-1.5">
+                                <i data-lucide="pie-chart" class="w-4 h-4 text-emerald-600"></i> 영양 성분 구성 (1인분 기준)
+                            </span>
+                            <span id="recipe-kcal" class="text-xs font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-md">0 kcal</span>
+                        </h3>
+                        <div class="space-y-2.5">
+                            <!-- Carb -->
+                            <div>
+                                <div class="flex justify-between text-xs font-medium mb-1">
+                                    <span class="text-gray-500 flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-500"></span>탄수화물 (Carbs)</span>
+                                    <span id="recipe-carb" class="font-bold text-gray-800">0g</span>
+                                </div>
+                                <div class="w-full bg-gray-200 h-1.5 rounded-full overflow-hidden">
+                                    <div id="recipe-carb-bar" class="bg-amber-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <!-- Protein -->
+                            <div>
+                                <div class="flex justify-between text-xs font-medium mb-1">
+                                    <span class="text-gray-500 flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-blue-400"></span>단백질 (Protein)</span>
+                                    <span id="recipe-protein" class="font-bold text-gray-800">0g</span>
+                                </div>
+                                <div class="w-full bg-gray-200 h-1.5 rounded-full overflow-hidden">
+                                    <div id="recipe-protein-bar" class="bg-blue-400 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <!-- Fat -->
+                            <div>
+                                <div class="flex justify-between text-xs font-medium mb-1">
+                                    <span class="text-gray-500 flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>지방 (Fat)</span>
+                                    <span id="recipe-fat" class="font-bold text-gray-800">0g</span>
+                                </div>
+                                <div class="w-full bg-gray-200 h-1.5 rounded-full overflow-hidden">
+                                    <div id="recipe-fat-bar" class="bg-emerald-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ingredients -->
+                    <div class="mb-5">
+                        <h3 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2 flex items-center justify-between">
+                            <span class="flex items-center gap-1.5">
+                                <i data-lucide="salad" class="w-4 h-4 text-emerald-600"></i> 필요 재료 <span id="ingredients-serving-tag" class="text-[10px] text-emerald-700 bg-emerald-100/70 px-1.5 py-0.5 rounded-full ml-1">2인 기준</span>
+                            </span>
+                        </h3>
+                        <ul id="recipe-ingredients" class="grid grid-cols-2 gap-2 text-xs text-gray-700 bg-emerald-50/30 p-3 rounded-2xl border border-emerald-50">
+                            <!-- Dynamic rendering of ingredients -->
+                        </ul>
+                    </div>
+
+                    <!-- Instructions -->
+                    <div class="mb-6 flex-1">
+                        <h3 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3 flex items-center gap-1.5">
+                            <i data-lucide="chef-hat" class="w-4 h-4 text-emerald-600"></i> 조리 순서
+                        </h3>
+                        <ol id="recipe-steps" class="space-y-3 text-xs text-gray-700 leading-relaxed">
+                            <!-- Dynamic rendering of steps -->
+                        </ol>
+                    </div>
+
+                    <!-- External Link -->
+                    <div class="mt-auto border-t border-gray-100 pt-4">
+                        <a id="recipe-video-link" href="#" target="_blank" class="w-full py-3 px-4 bg-red-50 hover:bg-red-100 text-red-700 rounded-2xl font-semibold text-xs flex justify-center items-center gap-2 transition border border-red-100">
+                            <i data-lucide="youtube" class="w-4 h-4"></i>
+                            유튜브에서 추천 요리법 검색하기
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: Shopping List Panel -->
+            <div id="panel-shop" class="bg-white rounded-3xl p-6 shadow-sm border border-emerald-50/60 hidden">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-base font-bold text-gray-900 flex items-center gap-2">
+                        <i data-lucide="shopping-cart" class="text-emerald-600 w-5 h-5"></i>
+                        주차별 식재료 선행 장보기
+                    </h2>
+                </div>
+
+                <p class="text-xs text-gray-500 leading-relaxed mb-4">
+                    정교한 키토식을 위해 <strong class="text-emerald-700">1주일 전 주말(토/일)</strong>에 아래 품목들을 미리 준비하세요! <strong id="shopping-serving-tag" class="text-emerald-800 underline">2인 기준 수량</strong>으로 계산되어 있습니다.
+                </p>
+
+                <!-- Select week of shopping -->
+                <div class="grid grid-cols-5 gap-1 mb-5">
+                    <button onclick="selectShoppingWeek(1)" id="week-btn-1" class="py-2 text-xs font-bold rounded-xl border border-emerald-100 bg-emerald-50 text-emerald-800 transition">1주차</button>
+                    <button onclick="selectShoppingWeek(2)" id="week-btn-2" class="py-2 text-xs font-bold rounded-xl border border-gray-100 bg-white text-gray-600 transition">2주차</button>
+                    <button onclick="selectShoppingWeek(3)" id="week-btn-3" class="py-2 text-xs font-bold rounded-xl border border-gray-100 bg-white text-gray-600 transition">3주차</button>
+                    <button onclick="selectShoppingWeek(4)" id="week-btn-4" class="py-2 text-xs font-bold rounded-xl border border-gray-100 bg-white text-gray-600 transition">4주차</button>
+                    <button onclick="selectShoppingWeek(5)" id="week-btn-5" class="py-2 text-xs font-bold rounded-xl border border-gray-100 bg-white text-gray-600 transition">5주차</button>
+                </div>
+
+                <!-- Shopping date indicator -->
+                <div class="bg-amber-50 border border-amber-100 rounded-2xl p-3 text-xs text-amber-900 mb-4 flex items-center gap-2">
+                    <i data-lucide="calendar-check" class="w-4 h-4 text-amber-700 shrink-0"></i>
+                    <div>
+                        권장 장보기일: <strong id="shopping-period-dates">6월 27일 ~ 28일</strong>
+                    </div>
+                </div>
+
+                <!-- Shopping checklist group -->
+                <div class="space-y-4 max-h-[350px] overflow-y-auto pr-1">
+                    <div>
+                        <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">정육 / 수산물 및 주요 단백질</h4>
+                        <div id="shop-list-protein" class="space-y-2">
+                            <!-- Dynamic -->
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">신선 채소 및 지방 보충재</h4>
+                        <div id="shop-list-veg-fat" class="space-y-2">
+                            <!-- Dynamic -->
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">키토 양념 / 오일류</h4>
+                        <div id="shop-list-oil" class="space-y-2">
+                            <!-- Dynamic -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Complete Checklist button -->
+                <button onclick="resetCurrentWeekShoppingChecklist()" class="w-full mt-5 py-3 border border-emerald-200 hover:bg-emerald-50 text-emerald-800 rounded-2xl font-semibold text-xs flex justify-center items-center gap-2 transition bg-emerald-50/20">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    이 주차 장보기 체크리스트 초기화
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-teal-950 text-emerald-100/70 text-xs py-6 mt-12 border-t border-emerald-900">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="font-semibold text-emerald-200/90 flex justify-center items-center gap-1.5 mb-2">
+                <i data-lucide="sparkles" class="w-4 h-4 text-emerald-400"></i>
+                여름철 저탄고지 라이프스타일 헬퍼
+            </p>
+            <p>© 2026 Monthly Ketogenic Recipe Book. All rights reserved.</p>
+            <p class="mt-1 text-[10px] text-emerald-200/50">본 식단표는 개인의 체질과 영양 불균형 상황에 맞춰 가감하여 적용하십시오.</p>
+        </div>
+    </footer>
+
+    <!-- JS Logic -->
+    <script>
+        // Structured Recipes: amounts are set for a single 1-serving base.
+        const recipes = {
+            1: {
+                title: "소고기 청경채 버터 볶음",
+                isFriday: false,
+                time: "20분",
+                difficulty: "쉬움",
+                ketoScore: "★★★★★",
+                nutrition: { kcal: 550, carb: 4, protein: 25, fat: 48 },
+                ingredients: [
+                    { name: "우삼겹 또는 차돌박이", amount: 100, unit: "g" },
+                    { name: "청경채", amount: 1.5, unit: "송이" },
+                    { name: "무염 목초버터", amount: 10, unit: "g" },
+                    { name: "참기름", amount: 0.5, unit: "T" },
+                    { name: "다진 마늘", amount: 0.5, unit: "T" },
+                    { name: "간장", amount: 0.25, unit: "T (감칠맛용)" }
+                ],
+                steps: [
+                    "달군 팬에 버터와 다진 마늘을 넣고 향이 올라올 때까지 볶아줍니다.",
+                    "우삼겹을 넣고 붉은 기가 사라질 때까지 센 불에서 빠르게 구워줍니다.",
+                    "씻어둔 청경채를 2등분 혹은 4등분하여 넣고 아삭함이 살아있을 정도로 살짝만 볶습니다.",
+                    "간장 반 스푼과 참기름을 두르고 가볍게 버무려 완성합니다."
+                ]
+            },
+            2: {
+                title: "바질 오일 연어 구이와 아스파라거스",
+                isFriday: false,
+                time: "25분",
+                difficulty: "보통",
+                ketoScore: "★★★★★",
+                nutrition: { kcal: 580, carb: 3, protein: 32, fat: 50 },
+                ingredients: [
+                    { name: "생연어 필렛", amount: 100, unit: "g" },
+                    { name: "아스파라거스", amount: 2, unit: "개" },
+                    { name: "올리브 오일", amount: 1, unit: "T" },
+                    { name: "바질 페스토", amount: 0.75, unit: "T" },
+                    { name: "레몬 슬라이스", amount: 0.5, unit: "조각" },
+                    { name: "소금, 통후추", amount: null, unit: "약간" }
+                ],
+                steps: [
+                    "연어 표면의 물기를 키친타월로 제거한 뒤 소금, 후추, 올리브 오일로 밑간을 합니다.",
+                    "달군 팬에 연어 껍질 쪽부터 올려 바삭하게 굽습니다 (약 4~5분).",
+                    "연어를 뒤집을 때 깨끗이 손질한 아스파라거스도 같이 팬에 구워줍니다.",
+                    "연어가 골고루 익으면 접시에 담고 위에 신선한 바질 페스토를 얹고 레몬즙을 뿌려 냅니다."
+                ]
+            },
+            3: {
+                title: "들기름 브로콜리 볶음 & 컬리플라워 라이스 (금요 디톡스)",
+                isFriday: true,
+                time: "15분",
+                difficulty: "쉬움",
+                ketoScore: "★★★★★",
+                nutrition: { kcal: 320, carb: 7, protein: 4, fat: 31 },
+                ingredients: [
+                    { name: "컬리플라워 라이스", amount: 75, unit: "g" },
+                    { name: "브로콜리", amount: 0.25, unit: "송이" },
+                    { name: "전통 들기름", amount: 1.5, unit: "T" },
+                    { name: "들깨가루", amount: 0.75, unit: "T" },
+                    { name: "소금", amount: null, unit: "약간" },
+                    { name: "구운 김가루", amount: null, unit: "약간" }
+                ],
+                steps: [
+                    "브로콜리를 한 입 크기로 잘라 끓는 물에 소금을 넣고 1분간 살짝 데쳐 식힙니다.",
+                    "팬에 들기름 2T를 두르고 수분을 날린 컬리플라워 라이스를 소금 간을 해가며 고슬고슬 볶아줍니다.",
+                    "다른 팬에 남은 들기름 1T를 두르고 데친 브로콜리를 소금과 들깨가루와 함께 빠르게 볶아냅니다.",
+                    "그릇에 컬리플라워 라이스를 담고 고소한 브로콜리를 얹은 뒤 김가루를 솔솔 뿌려 식사합니다. (단백질을 배제하고 양질의 지방과 섬유질 집중)"
+                ]
+            },
+            4: {
+                title: "아보카도 명란 삼겹살 말이",
+                isFriday: false,
+                time: "30분",
+                difficulty: "보통",
+                ketoScore: "★★★★★",
+                nutrition: { kcal: 640, carb: 5, protein: 22, fat: 58 },
+                ingredients: [
+                    { name: "대패삼겹살", amount: 75, unit: "g" },
+                    { name: "아보카도", amount: 0.25, unit: "개" },
+                    { name: "백명란젓", amount: 0.5, unit: "개" },
+                    { name: "참기름", amount: 0.5, unit: "t" },
+                    { name: "레몬즙", amount: 0.25, unit: "t" }
+                ],
+                steps: [
+                    "아보카도를 세로로 길고 두껍게 썰어둡니다.",
+                    "명란젓은 껍질을 갈라 알만 빼낸 후 참기름, 레몬즙과 섞어줍니다.",
+                    "대패삼겹살을 넓게 펴고 아보카도와 명란젓 페이스트를 올린 후 둥글게 말아 감싸줍니다.",
+                    "약불의 팬에 말아놓은 삼겹살의 이음새가 바닥으로 가게 올려 노릇노릇하게 구워 속까지 익힙니다."
+                ]
+            },
+            5: {
+                title: "방탄 토마토 비프 스튜",
+                isFriday: false,
+                time: "35분",
+                difficulty: "보통",
+                ketoScore: "★★★★☆",
+                nutrition: { kcal: 510, carb: 8, protein: 28, fat: 40 },
+                ingredients: [
+                    { name: "소고기 국거리용", amount: 75, unit: "g" },
+                    { name: "토마토 퓨레(무당)", amount: 100, unit: "g" },
+                    { name: "기(Ghee) 버터", amount: 10, unit: "g" },
+                    { name: "양송이버섯", amount: 1.5, unit: "개" },
+                    { name: "셀러리", amount: 0.25, unit: "대" },
+                    { name: "MCT 오일", amount: 0.5, unit: "T" }
+                ],
+                steps: [
+                    "냄비에 기 버터를 녹이고 소고기를 소금, 후추와 함께 갈색이 나도록 볶습니다.",
+                    "얇게 썬 양송이버섯과 셀러리를 넣고 함께 볶아 향을 냅니다.",
+                    "토마토 퓨레와 물 반 컵을 부어 보글보글 끓인 후, 약불로 줄여 15분간 뭉근하게 졸여냅니다.",
+                    "그릇에 담은 후 섭취 직전 MCT 오일을 골고루 뿌려 지방 비율을 최고조로 끌어올립니다."
+                ]
+            },
+            6: {
+                title: "대패삼겹살 미나리 구이",
+                isFriday: false,
+                time: "20분",
+                difficulty: "쉬움",
+                ketoScore: "★★★★★",
+                nutrition: { kcal: 620, carb: 3, protein: 24, fat: 56 },
+                ingredients: [
+                    { name: "대패삼겹살", amount: 100, unit: "g" },
+                    { name: "청도 미나리", amount: 0.5, unit: "줌" },
+                    { name: "마늘", amount: 2.5, unit: "알" },
+                    { name: "들기름", amount: 0.5, unit: "T" },
+                    { name: "들깨가루, 소금", amount: null, unit: "약간" }
+                ],
+                steps: [
+                    "미나리는 깨끗이 씻어 식초물에 잠시 담갔다 뺀 뒤, 5cm 길이로 잘라둡니다.",
+                    "팬을 달궈 마늘 슬라이스와 대패삼겹살을 노릇하게 바싹 굽고 기름을 뺍니다.",
+                    "고기가 다 익어갈 즈음 팬 한쪽에 미나리를 듬뿍 넣고 삼겹살 기름에 30초만 가볍게 숨을 죽여 볶습니다.",
+                    "접시에 고기와 미나리를 담고 들기름을 살짝 두른 후 들깨소금 양념에 찍어 먹습니다."
+                ]
+            },
+            7: {
+                title: "새우 올리브 감바스 알 아히요",
+                isFriday: false,
+                time: "20분",
+                difficulty: "쉬움",
+                ketoScore: "★★★★★",
+                nutrition: { kcal: 480, carb: 4, protein: 18, fat: 44 },
+                ingredients: [
+                    { name: "자숙새우", amount: 5, unit: "마리" },
+                    { name: "엑스트라버진 올리브오일", amount: 50, unit: "ml" },
+                    { name: "통마늘", amount: 4, unit: "알" },
+                    { name: "페페론치노", amount: 1.5, unit: "개" },
+                    { name: "콜리플라워", amount: 0.12, unit: "송이" }
+                ],
+                steps: [
+                    "마늘은 편 썰고, 콜리플라워는 아주 작게 조각내어 둡니다.",
+                    "작은 팬에 올리브 오일을 넉넉히 붓고 편마늘과 부순 페페론치노를 넣어 약불에서 마늘향이 충분히 우러나도록 익힙니다.",
+                    "마늘이 노릇해지면 물기를 완벽히 제거한 새우와 콜리플라워 조각을 넣습니다.",
+                    "새우가 붉게 익고 오일이 바글바글 끓으면 소금으로 간을 세게 맞추어 숟가락으로 오일과 함께 떠서 먹습니다."
+                ]
+            },
+            8: {
+                title: "훈제오리 부추 찜",
+                isFriday: false,
+                time: "20분",
+                difficulty: "쉬움",
+                ketoScore: "★★★★★",
+                nutrition: { kcal: 530, carb: 5, protein: 26, fat: 45 },
+                ingredients: [
+                    { name: "훈제오리 슬라이스", amount: 100, unit: "g" },
+                    { name: "부추", amount: 0.5, unit: "줌" },
+                    { name: "팽이버섯", amount: 0.25, unit: "봉지" },
+                    { name: "애호박", amount: 0.12, unit: "개" },
+                    { name: "애플사이다 비네거, 연겨자", amount: null, unit: "소량" }
+                ],
+                steps: [
+                    "애호박은 반달썰기하고 부추와 팽이버섯은 오리 크기에 맞춰 썰어둡니다.",
+                    "찜기에 물을 올리고 김이 올라오면 애호박과 훈제오리를 먼저 깔아줍니다.",
+                    "그 위에 팽이버섯과 부추를 올리고 뚜껑을 덮어 센 불에서 7-8분간 쪄냅니다.",
+                    "기름기가 촉촉하게 빠진 오리와 부추를 감싸 애플사이다 비네거와 연겨자를 섞은 상큼한 소스에 찍어 먹습니다."
+                ]
+            },
+            9: {
+                title: "치즈 버터 닭다리살 구이",
+                isFriday: false,
+                time: "30분",
+                difficulty: "보통",
+                ketoScore: "★★★★★",
+                nutrition: { kcal: 590, carb: 2, protein: 35, fat: 49 },
+                ingredients: [
+                    { name: "닭다리살 정육", amount: 100, unit: "g" },
+                    { name: "모짜렐라 치즈", amount: 25, unit: "g" },
+                    { name: "버터", amount: 7.5, unit: "g" },
+                    { name: "로즈마리, 소금, 후추", amount: null, unit: "약간" }
+                ],
+                steps: [
+                    "닭다리살의 두꺼운 부분을 칼집을 내어 고르게 한 뒤, 소금과 후추, 로즈마리로 시즈닝합니다.",
+                    "달군 팬에 버터를 녹이고 닭다리살의 껍질 부분부터 팬에 올려 중약불에 바삭하게 굽습니다.",
+                    "뒤집어서 속까지 은근히 익힌 후, 마지막에 모짜렐라 치즈를 듬뿍 얹고 뚜껑을 덮어 잔열로 녹여줍니다.",
+                    "고소한 치즈가 완전히 녹아내리면 플레이팅하여 서빙합니다."
+                ]
+            },
+            10: {
+                title: "아보카도 숲 샐러드 & 올리브 오일 드레싱 (금요 디톡스)",
+                isFriday: true,
+                time: "15분",
+                difficulty: "쉬움",
+                ketoScore: "★★★★★",
+                nutrition: { kcal: 350, carb: 6, protein: 3, fat: 35 },
+                ingredients: [
+                    { name: "잘 익은 아보카도", amount: 0.5, unit: "개" },
+                    { name: "와일드 루꼴라 및 로메인", amount: 50, unit: "g" },
+                    { name: "오이", amount: 0.25, unit: "개" },
+                    { name: "엑스트라 버진 올리브 오일", amount: 1.5, unit: "T" },
+                    { name: "레몬즙", amount: 0.5, unit: "T" },
+                    { name: "잣", amount: 0.5, unit: "T" }
+                ],
+                steps: [
+                    "루꼴라와 로메인은 찬물에 씻어 수분을 탈수하고 한 입 크기로 뜯어 보울에 담습니다.",
+                    "아보카도는 씨를 빼고 큐브 모양으로 큼직하게 썰고, 오이도 둥글게 썰어 믹스합니다.",
+                    "올리브 오일 3T와 레몬즙 1T, 소금 한 꼬집을 잘 섞어 상큼하고 진한 드레싱을 만듭니다.",
+                    "준비된 야채와 아보카도 위에 드레싱을 끼얹고 고소한 잣을 뿌려 가볍게 섞어 먹습니다. (풍부한 불포화 지방과 엽록소 위주 세정 식단)"
+                ]
+            },
+            11: {
+                title: "우삼겹 숙주 볶음",
+                isFriday: false,
+                time: "15분",
+                difficulty: "쉬움",
+                ketoScore: "★★★★★",
+                nutrition: { kcal: 520, carb: 5, protein: 24, fat: 45 },
+                ingredients: [
+                    { name: "우삼겹", amount: 100, unit: "g" },
+                    { name: "숙주나물", amount: 75, unit: "g" },
+                    { name: "대파", amount: 0.16, unit: "대" },
+                    { name: "홍고추", amount: 0.5, unit: "개" },
+                    { name: "간장, 피시소스", amount: null, unit: "약간" }
+                ],
+                steps: [
+                    "숙주는 찬물에 깨끗이 씻어 물기를 완전히 빼두고, 대파는 송송 썰어둡니다.",
+                    "깊은 팬에 기름을 따로 두르지 않고 우삼겹과 대파를 넣어 고기 기름이 나올 때까지 달달 볶습니다.",
+                    "고기가 거의 다 익으면 센 불로 올린 뒤 숙주와 어슷 썬 홍고추, 간장, 피시소스를 넣고 빠르게 30초~1분 내외로 볶아 아삭함을 유지합니다.",
+                    "참기름을 둘러 마무리하며 불을 끄고 즉시 그릇에 담아냅니다."
+                ]
+            },
+            12: {
+                title: "버터 베이컨 프리타타",
+                isFriday: false,
+                time: "25분",
+                difficulty: "보통",
+                ketoScore: "★★★★★",
+                nutrition: { kcal: 450, carb: 4, protein: 20, fat: 39 },
+                ingredients: [
+                    { name: "달걀", amount: 1.5, unit: "알" },
+                    { name: "두꺼운 베이컨", amount: 1, unit: "줄" },
+                    { name: "시금치", amount: 0.5, unit: "줌" },
+                    { name: "생크림", amount: 15, unit: "ml" },
+                    { name: "파마산 치즈가루", amount: 0.5, unit: "T" },
+                    { name: "버터", amount: 7.5, unit: "g" }
+                ],
+                steps: [
+                    "달걀, 생크림, 파마산 치즈가루, 소금 한 꼬집을 섞어 달걀물을 곱게 풀어둡니다.",
+                    "팬에 버터를 녹이고 작게 썬 베이컨을 바삭하게 볶다가 시금치를 넣어 숨만 죽입니다.",
+                    "달걀물을 팬에 골고루 붓고 스패출러로 살짝 저어 몽글몽글하게 스크램블을 만듭니다.",
+                    "윗면이 살짝 덜 익었을 때 불을 아주 약하게 줄이고 뚜껑을 덮어 속까지 부풀어 오르도록 5분간 익힙니다."
+                ]
+            },
+            13: {
+                title: "소고기 가지 멜팅치즈 구이",
+                isFriday: false,
+                time: "30분",
+                difficulty: "보통",
+                ketoScore: "★★★★★",
+                nutrition: { kcal: 540, carb: 8, protein: 30, fat: 42 },
+                ingredients: [
+                    { name: "소고기 다짐육", amount: 75, unit: "g" },
+                    { name: "가지", amount: 0.5, unit: "개" },
+                    { name: "체다치즈", amount: 0.5, unit: "장" },
+                    { name: "모짜렐라 치즈", amount: 20, unit: "g" },
+                    { name: "토마토 소스(무설탕)", amount: 1, unit: "T" },
+                    { name: "올리브 오일", amount: 1, unit: "T" }
+                ],
+                steps: [
+                    "가지는 세로로 길게 슬라이스 한 뒤 소금을 살짝 뿌려 수분을 빼고 키친타월로 닦아냅니다.",
+                    "팬에 올리브 오일을 두르고 가지를 앞뒤로 부드럽게 구워 따로 접시에 덜어둡니다.",
+                    "그 팬에 소고기 다짐육을 소금, 후추로 볶다가 토마토 소스를 섞어 졸여줍니다.",
+                    "오븐용 그릇이나 팬에 가지를 깔고 그 위에 볶은 고기와 치즈들을 가득 덮은 후, 뚜껑을 덮고 치즈가 녹을 때까지 약불에서 구워줍니다."
+                ]
+            },
+            14: {
+                title: "대패삼겹살 숙주 두부김치 (초저탄수)",
+                isFriday: false,
+                time: "25분",
+                difficulty: "쉬움",
+                ketoScore: "★★★★☆",
+                nutrition: { kcal: 580, carb: 7, protein: 26, fat: 49 },
+                ingredients: [
+                    { name: "대패삼겹살", amount: 75, unit: "g" },
+                    { name: "씻은 묵은지", amount: 50, unit: "g" },
+                    { name: "두부", amount: 0.25, unit: "모" },
+                    { name: "들기름", amount: 1, unit: "T" },
+                    { name: "알룰로스", amount: 0.25, unit: "t" }
+                ],
+                steps: [
+                    "두부는 따뜻한 물에 데쳐서 한 입 크기로 썰어둡니다.",
+                    "김치는 물에 씻어 고춧가루를 털어낸 후 쫑쫑 썰어 물기를 꼭 짭니다.",
+                    "팬에 들기름을 넉넉히 두르고 김치와 알룰로스를 함께 달달 볶아신맛을 부드럽게 만듭니다.",
+                    "삼겹살을 추가하여 바삭하게 볶아준 뒤, 접시에 데운 두부와 삼겹김치볶음을 함께 올려냅니다."
+                ]
+            },
+            15: {
+                title: "버터 갈릭 관자구이와 어린잎 샐러드",
+                isFriday: false,
+                time: "20분",
+                difficulty: "보통",
+                ketoScore: "★★★★★",
+                nutrition: { kcal: 410, carb: 6, protein: 22, fat: 32 },
+                ingredients: [
+                    { name: "가리비 관자", amount: 3.5, unit: "개" },
+                    { name: "버터", amount: 12.5, unit: "g" },
+                    { name: "통마늘", amount: 2, unit: "알" },
+                    { name: "어린잎 채소", amount: 0.5, unit: "줌" },
+                    { name: "올리브 오일", amount: 0.5, unit: "T" },
+                    { name: "레몬즙", amount: 0.25, unit: "T" }
+                ],
+                steps: [
+                    "관자는 가장자리 막을 제거하고 바둑판 모양으로 얕게 칼집을 낸 후 물기를 닦고 소금, 후추를 뿌립니다.",
+                    "팬에 버터를 넣고 타지 않게 거품이 올라올 때까지 녹인 후, 얇게 썬 마늘을 볶아 향을 냅니다.",
+                    "센 불로 올려 관자를 올리고 한 면당 1분 30초씩 노릇하고 바삭하게 앞뒤로 구워 질겨지기 전에 불을 끕니다.",
+                    "어린잎 채소에 올리브 오일과 레몬즙을 뿌려 플레이팅한 후 구운 관자 버터소스를 끼얹어 서빙합니다."
+                ]
+            },
+            16: {
+                title: "차돌박이 미역 수프",
+                isFriday: false,
+                time: "35분",
+                difficulty: "쉬움",
+                ketoScore: "★★★★★",
+                nutrition: { kcal: 490, carb: 3, protein: 22, fat: 43 },
+                ingredients: [
+                    { name: "차돌박이", amount: 75, unit: "g" },
+                    { name: "자른 건조 미역", amount: 5, unit: "g" },
+                    { name: "참기름", amount: 1, unit: "T" },
+                    { name: "다진 마늘", amount: 0.5, unit: "T" },
+                    { name: "국간장, 참치액젓", amount: null, unit: "적당량" }
+                ],
+                steps: [
+                    "미역은 물에 불려 여러 번 헹군 후 물기를 꼭 짜서 한 입 크기로 잘라둡니다.",
+                    "냄비에 참기름을 두르고 차돌박이와 마늘을 볶다가, 고기 겉면이 익으면 불린 미역을 넣어 미역 색이 뽀얗게 변할 때까지 충분히 볶습니다.",
+                    "물 4컵을 붓고 센 불에서 끓이다가 끓어오르면 약불로 줄여 15분 이상 푹 우려냅니다.",
+                    "국간장과 참치액으로 깊은 감칠맛을 내어 따뜻하게 섭취합니다 (지방 함량이 높은 한 끼 미역 수프)."
+                ]
+            },
+            17: {
+                title: "기버터 버섯 구이와 구운 가지 (금요 디톡스)",
+                isFriday: true,
+                time: "20분",
+                difficulty: "쉬움",
+                ketoScore: "★★★★★",
+                nutrition: { kcal: 290, carb: 8, protein: 4, fat: 28 },
+                ingredients: [
+                    { name: "새송이버섯", amount: 0.5, unit: "개" },
+                    { name: "표고버섯", amount: 1, unit: "개" },
+                    { name: "가지", amount: 0.5, unit: "개" },
+                    { name: "기(Ghee) 버터", amount: 15, unit: "g" },
+                    { name: "허브 솔트, 파슬리가루", amount: null, unit: "약간" }
+                ],
+                steps: [
+                    "새송이버섯과 표고버섯은 도톰하게 슬라이스하고, 가지도 동그랗고 길게 썰어둡니다.",
+                    "달군 팬에 양질의 기 버터를 듬뿍 녹입니다.",
+                    "가지를 먼저 올려 버터를 완전히 흡수하도록 앞뒤로 노릇하게 구워 한쪽에 뺍니다.",
+                    "남은 버터에 버섯들을 올려 수분이 살짝 나올 때까지 쫄깃하게 구운 뒤, 허브 솔트와 파슬리로 깔끔하게 조리합니다. (동물성 단백질 없는 순수 지방 공급식)"
+                ]
+            },
+            18: {
+                title: "삼겹살 미나리 말이 구이",
+                isFriday: false,
+                time: "30분",
+                difficulty: "보통",
+                ketoScore: "★★★★★",
+                nutrition: { kcal: 610, carb: 4, protein: 23, fat: 56 },
+                ingredients: [
+                    { name: "대패 삼겹살", amount: 6, unit: "장" },
+                    { name: "미나리", amount: 0.5, unit: "줌" },
+                    { name: "팽이버섯", amount: 0.25, unit: "봉지" },
+                    { name: "간장, 알룰로스", amount: null, unit: "소량" }
+                ],
+                steps: [
+                    "미나리는 줄기 위주로 손질하여 팽이버섯과 함께 대패 삼겹살 길이보다 조금 길게 컷팅합니다.",
+                    "대패 삼겹살을 한 장씩 펼치고 위에 미나리와 팽이버섯을 얹은 뒤 단단하게 말아줍니다.",
+                    "달군 팬에 삼겹살 말이를 올려 이음새 부분부터 바닥으로 가게 하여 기름을 빼며 노릇하게 구워줍니다.",
+                    "간장과 알룰로스 약간을 섞은 소스를 붓 바르듯 겉면에 묻혀 향을 내어 구워 완성합니다."
+                ]
+            },
+            19: {
+                title: "크림 소스 연어 스테이크",
+                isFriday: false,
+                time: "30분",
+                difficulty: "보통",
+                ketoScore: "★★★★★",
+                nutrition: { kcal: 630, carb: 5, protein: 34, fat: 53 },
+                ingredients: [
+                    { name: "생연어", amount: 100, unit: "g" },
+                    { name: "생크림", amount: 50, unit: "ml" },
+                    { name: "버터", amount: 7.5, unit: "g" },
+                    { name: "시금치", amount: null, unit: "소량" },
+                    { name: "레몬즙, 소금, 통후추", amount: null, unit: "약간" }
+                ],
+                steps: [
+                    "연어 표면에 소금, 후추를 골고루 뿌려 밑간해 둡니다.",
+                    "팬에 버터를 녹이고 연어 껍질을 아래로 하여 겉을 크리스피하게 굽고, 속은 미디엄 상태까지 촉촉하게 익혀 꺼내둡니다.",
+                    "그 기름이 남은 팬에 생크림을 부어 끓이다가 씻어둔 시금치를 넣어 살짝 익히고 레몬즙과 소금으로 소스 간을 맞춥니다.",
+                    "그릇에 시금치 크림소스를 자작하게 깔고 그 위에 연어 스테이크를 얹어 냅니다."
+                ]
+            },
+            20: {
+                title: "대패 차돌박이 숙주 찜",
+                isFriday: false,
+                time: "20분",
+                difficulty: "쉬움",
+                ketoScore: "★★★★★",
+                nutrition: { kcal: 480, carb: 5, protein: 25, fat: 39 },
+                ingredients: [
+                    { name: "차돌박이 슬라이스", amount: 100, unit: "g" },
+                    { name: "숙주나물", amount: 100, unit: "g" },
+                    { name: "청경채", amount: 1, unit: "송이" },
+                    { name: "참기름, 레몬즙, 간장", amount: null, unit: "소스용 소량" }
+                ],
+                steps: [
+                    "찜기 바닥에 씻어 물기를 뺀 숙주나물을 수북하게 깔아줍니다.",
+                    "숙주 위에 반으로 가른 청경채를 올리고, 그 위에 붉은 차돌박이를 넓게 펼쳐 얹습니다.",
+                    "김이 모락모락 올라오는 찜기에서 7분~10분간 차돌박이가 야들하게 완전히 익을 때까지 스팀합니다.",
+                    "차돌박이의 기름이 밑의 숙주와 청경채에 배어 부드러워지면 참기름 식초 간장 소스에 적셔 따뜻하게 먹습니다."
+                ]
+            },
+            21: {
+                title: "아보카도 베이컨 롤 달걀구이",
+                isFriday: false,
+                time: "25분",
+                difficulty: "보통",
+                ketoScore: "★★★★★",
+                nutrition: { kcal: 510, carb: 4, protein: 18, fat: 47 },
+                ingredients: [
+                    { name: "아보카도", amount: 0.25, unit: "개" },
+                    { name: "베이컨", amount: 1.5, unit: "줄" },
+                    { name: "달걀", amount: 1, unit: "개" },
+                    { name: "올리브 오일", amount: 0.5, unit: "T" },
+                    { name: "파인 치즈가루", amount: 0.5, unit: "T" }
+                ],
+                steps: [
+                    "아보카도는 반으로 갈라 한 입 크기로 먹기 좋게 슬라이스합니다.",
+                    "슬라이스된 아보카도 조각을 베이컨 반 줄로 꼼꼼하게 감싸 고정시킵니다.",
+                    "팬에 올리브 오일을 살짝 두르고 베이컨 아보카도 롤을 앞뒤로 노릇하게 구워 삼출된 베이컨 지방을 뺍니다.",
+                    "팬 한쪽에 달걀 두 개를 깨 넣어 반숙 프라이를 만든 뒤 아보카도 롤과 접시에 담고 파마산 치즈를 뿌려 먹습니다."
+                ]
+            },
+            22: {
+                title: "새우 브로콜리 갈릭 오일 볶음",
+                isFriday: false,
+                time: "20분",
+                difficulty: "쉬움",
+                ketoScore: "★★★★★",
+                nutrition: { kcal: 390, carb: 5, protein: 16, fat: 34 },
+                ingredients: [
+                    { name: "칵테일 새우", amount: 5, unit: "마리" },
+                    { name: "브로콜리", amount: 0.25, unit: "송이" },
+                    { name: "편마늘", amount: 2.5, unit: "알" },
+                    { name: "엑스트라버진 올리브 오일", amount: 1.5, unit: "T" },
+                    { name: "페페론치노", amount: 1, unit: "개" }
+                ],
+                steps: [
+                    "브로콜리는 잘게 쪼개어 소금물에 가볍게 데쳐서 식혀둡니다.",
+                    "달군 팬에 올리브 오일을 충분히 붓고 슬라이스한 마늘과 페페론치노를 넣어 노릇하게 향을 냅니다.",
+                    "새우와 물기를 뺀 브로콜리를 넣고 새우가 탱글하게 익을 때까지 볶아줍니다.",
+                    "불을 끄고 올리브 오일 1T를 더 둘러 신선한 올리브 풍미를 입힌 후 맛있게 먹습니다."
+                ]
+            },
+            23: {
+                title: "바질 페스토 치킨 스태프",
+                isFriday: false,
+                time: "35분",
+                difficulty: "어려움",
+                ketoScore: "★★★★★",
+                nutrition: { kcal: 540, carb: 3, protein: 38, fat: 41 },
+                ingredients: [
+                    { name: "닭가슴살 또는 정육", amount: 100, unit: "g" },
+                    { name: "바질 페스토", amount: 1, unit: "T" },
+                    { name: "모짜렐라 치즈", amount: 25, unit: "g" },
+                    { name: "올리브 오일", amount: 1, unit: "T" },
+                    { name: "방울토마토", amount: 2, unit: "개" }
+                ],
+                steps: [
+                    "닭가슴살의 옆면에 깊숙하게 칼집을 내어 포켓(주머니) 모양을 만들어 줍니다.",
+                    "포켓 내부에 바질 페스토를 듬뿍 바르고 모짜렐라 치즈를 빈틈없이 꽉 채워 이쑤시개로 고정합니다.",
+                    "팬에 올리브 오일을 넉넉히 두르고 속까지 잘 익도록 약불에서 뚜껑을 덮어 가며 앞뒤로 골고루 구워줍니다.",
+                    "가장자리에 방울토마토도 가볍게 구워 가니쉬로 완성합니다."
+                ]
+            },
+            24: {
+                title: "토마토 가스파초 & 진한 올리브 오일 (금요 디톡스)",
+                isFriday: true,
+                time: "15분",
+                difficulty: "쉬움",
+                ketoScore: "★★★★★",
+                nutrition: { kcal: 240, carb: 10, protein: 2, fat: 22 },
+                ingredients: [
+                    { name: "완숙 토마토", amount: 1, unit: "개" },
+                    { name: "오이", amount: 0.25, unit: "개" },
+                    { name: "파프리카", amount: 0.25, unit: "개" },
+                    { name: "올리브 오일", amount: 2, unit: "T" },
+                    { name: "식초", amount: 0.5, unit: "T" },
+                    { name: "마늘", amount: 0.25, unit: "알" }
+                ],
+                steps: [
+                    "완숙 토마토는 끓는 물에 살짝 데쳐 껍질을 부드럽게 벗겨냅니다.",
+                    "믹서기에 껍질 벗긴 토마토, 껍질을 깐 오이, 파프리카, 마늘 소량을 넣어 줍니다.",
+                    "여기에 신선한 엑스트라 버진 올리브 오일 4T와 식초, 소금 한 꼬집을 넣고 고르게 블렌딩합니다.",
+                    "시원하게 냉장 보관했다가 대접에 담고 추가로 올리브 오일 한 스푼을 둘러 차갑게 떠먹는 여름 정화 식사입니다. (탄수화물 및 과도한 단백질 배제)"
+                ]
+            },
+            25: {
+                title: "차돌박이 파프리카 말이 구이",
+                isFriday: false,
+                time: "25분",
+                difficulty: "보통",
+                ketoScore: "★★★★★",
+                nutrition: { kcal: 490, carb: 6, protein: 22, fat: 41 },
+                ingredients: [
+                    { name: "차돌박이", amount: 75, unit: "g" },
+                    { name: "빨강/노랑 파프리카", amount: 0.25, unit: "개" },
+                    { name: "팽이버섯", amount: 0.25, unit: "봉지" },
+                    { name: "들기름", amount: 0.5, unit: "T" },
+                    { name: "참깨가루", amount: null, unit: "소량" }
+                ],
+                steps: [
+                    "파프리카는 두께를 일정하게 얇고 길게 썰어 준비하고 팽이버섯도 밑동을 잘라둡니다.",
+                    "차돌박이를 길게 펴고 파프리카와 팽이버섯을 적당량 얹어 김밥처럼 단단히 말아냅니다.",
+                    "팬에 말아진 차돌박이를 올려 고기 자체 기름이 배어 나와 야채가 익을 때까지 굴려가며 구워냅니다.",
+                    "들기름과 소금 간을 살짝 가미한 양념장에 가볍게 찍어 먹습니다."
+                ]
+            },
+            26: {
+                title: "소고기 버터 야채 볶음 (찹스테이크)",
+                isFriday: false,
+                time: "20분",
+                difficulty: "쉬움",
+                ketoScore: "★★★★★",
+                nutrition: { kcal: 570, carb: 4, protein: 32, fat: 48 },
+                ingredients: [
+                    { name: "소고기 안심 또는 등심", amount: 100, unit: "g" },
+                    { name: "아스파라거스", amount: 1.5, unit: "개" },
+                    { name: "새송이버섯", amount: 0.25, unit: "개" },
+                    { name: "기 버터", amount: 10, unit: "g" },
+                    { name: "허브솔트", amount: null, unit: "약간" }
+                ],
+                steps: [
+                    "소고기와 버섯을 깍둑썰기하고, 아스파라거스는 한 입 크기로 잘라 밑간해 둡니다.",
+                    "팬을 뜨겁게 달군 후 기 버터를 듬뿍 올리고 센 불에서 소고기를 먼저 빠르게 시어링합니다.",
+                    "겉면이 익으면 중불로 줄이고 버섯과 아스파라거스를 넣어 버터 향이 충분히 스며들도록 함께 볶아 줍니다.",
+                    "허브 솔트로 짭조름하게 간을 맞춰 가볍게 뒤섞어 완성합니다."
+                ]
+            },
+            27: {
+                title: "돼지고기 가지 볶음과 들기름",
+                isFriday: false,
+                time: "20분",
+                difficulty: "쉬움",
+                ketoScore: "★★★★★",
+                nutrition: { kcal: 590, carb: 6, protein: 24, fat: 52 },
+                ingredients: [
+                    { name: "돼지고기 앞다리살/삼겹", amount: 75, unit: "g" },
+                    { name: "가지", amount: 0.5, unit: "개" },
+                    { name: "대파", amount: 0.25, unit: "대" },
+                    { name: "들기름", amount: 1, unit: "T" },
+                    { name: "다진마늘", amount: 0.5, unit: "T" },
+                    { name: "간장", amount: 0.5, unit: "t" }
+                ],
+                steps: [
+                    "가지는 길쭉하고 어슷하게 썰고 대파는 크게 송송 썰어 준비합니다.",
+                    "팬에 기름 없이 돼지고기를 바삭하게 구워내 기름을 잔뜩 내어 대파와 다진 마늘을 넣고 파향을 입힙니다.",
+                    "어슷 썬 가지를 넣어 돼지기름을 스펀지처럼 빨아들이게끔 가볍게 볶아줍니다.",
+                    "가지가 부드러워지면 들기름 2T와 간장으로 향만 입혀 감칠맛 넘치는 볶음을 완성합니다."
+                ]
+            },
+            28: {
+                title: "버터 새우 카레 콜리플라워 라이스",
+                isFriday: false,
+                time: "25분",
+                difficulty: "보통",
+                ketoScore: "★★★★☆",
+                nutrition: { kcal: 420, carb: 7, protein: 17, fat: 35 },
+                ingredients: [
+                    { name: "컬리플라워 라이스", amount: 75, unit: "g" },
+                    { name: "칵테일 새우", amount: 4, unit: "마리" },
+                    { name: "카레가루(무당)", amount: 0.5, unit: "T" },
+                    { name: "생크림", amount: 25, unit: "ml" },
+                    { name: "버터", amount: 10, unit: "g" },
+                    { name: "양파", amount: null, unit: "소량" }
+                ],
+                steps: [
+                    "팬에 버터 10g을 두르고 다진 양파와 새우를 고소하게 볶아냅니다.",
+                    "다른 팬에 남은 버터와 수분을 완전히 날린 컬리플라워 라이스를 고슬하게 볶다가 카레가루를 체 쳐 고르게 섞어줍니다.",
+                    "여기에 생크림 50ml를 부어 촉촉하게 소스 농도를 조절하며 소금으로 최종 간을 합니다.",
+                    "카레 컬리라이스 위에 잘 볶아진 새우를 듬뿍 토핑해 맛있게 즐깁니다."
+                ]
+            },
+            29: {
+                title: "삼겹살 아스파라거스 볶음",
+                isFriday: false,
+                time: "20분",
+                difficulty: "쉬움",
+                ketoScore: "★★★★★",
+                nutrition: { kcal: 610, carb: 3, protein: 24, fat: 55 },
+                ingredients: [
+                    { name: "삼겹살 슬라이스", amount: 100, unit: "g" },
+                    { name: "아스파라거스", amount: 2.5, unit: "개" },
+                    { name: "통마늘", amount: 2.5, unit: "알" },
+                    { name: "올리브 오일", amount: 0.5, unit: "T" },
+                    { name: "소금, 통후추", amount: null, unit: "약간" }
+                ],
+                steps: [
+                    "아스파라거스는 밑동을 자르고 어슷하게 3등분 컷팅하고, 마늘은 편 썰어 줍니다.",
+                    "팬에 삼겹살을 한 입 크기로 잘라 소금, 후추와 함께 구워 삼겹 기름을 듬뿍 짜냅니다.",
+                    "고기가 다 익어갈 무렵 편마늘과 아스파라거스를 쏟아붓고 고기 기름에 노릇노릇 코팅하듯 볶아줍니다.",
+                    "수분이 빠져 아삭 쫄깃한 상태가 되면 불을 끄고 후추를 한 번 더 갈아 서빙합니다."
+                ]
+            },
+            30: {
+                title: "오징어 버터 미나리 볶음",
+                isFriday: false,
+                time: "20분",
+                difficulty: "보통",
+                ketoScore: "★★★★★",
+                nutrition: { kcal: 380, carb: 4, protein: 22, fat: 30 },
+                ingredients: [
+                    { name: "손질 오징어 몸통", amount: 0.5, unit: "마리" },
+                    { name: "미나리", amount: 0.5, unit: "줌" },
+                    { name: "버터", amount: 10, unit: "g" },
+                    { name: "올리브 오일", amount: 0.5, unit: "T" },
+                    { name: "홍고추", amount: 0.5, unit: "개" },
+                    { name: "소금", amount: null, unit: "약간" }
+                ],
+                steps: [
+                    "오징어 몸통은 격자모양으로 칼집을 내어 손가락 굵기로 썰고, 미나리는 5cm로 잘라둡니다.",
+                    "팬에 올리브 오일과 버터를 섞어 녹인 후 마늘향을 내고 손질한 오징어를 센 불에 재빠르게 볶아줍니다.",
+                    "오징어가 오그라들며 완전히 익으면 마지막 불 끄기 직전에 미나리와 홍고추를 던져 넣습니다.",
+                    "단 10초만 가볍게 볶아 미나리 향과 아삭함을 고스란히 살린 채 접시에 플레이팅 합니다."
+                ]
+            },
+            31: {
+                title: "바질 페스토 주키니 국수 (금요 디톡스)",
+                isFriday: true,
+                time: "15분",
+                difficulty: "쉬움",
+                ketoScore: "★★★★★",
+                nutrition: { kcal: 310, carb: 8, protein: 3, fat: 30 },
+                ingredients: [
+                    { name: "주키니 호박", amount: 0.5, unit: "개" },
+                    { name: "바질 페스토", amount: 1.5, unit: "T" },
+                    { name: "엑스트라버진 올리브 오일", amount: 1, unit: "T" },
+                    { name: "구운 피칸 / 마카다미아", amount: 0.5, unit: "T" },
+                    { name: "소금", amount: null, unit: "한 꼬집" }
+                ],
+                steps: [
+                    "주키니 호박을 나선형 회전채칼(스파이럴라이저)을 사용하여 면 형태로 길게 뽑아냅니다.",
+                    "팬에 올리브 오일 1T를 약하게 두르고 소금을 살짝 뿌려 호박면이 너무 흐물거리지 않게 딱 1분간만 슬쩍 볶아 수분을 날려 식혀줍니다.",
+                    "볼에 볶아둔 차분한 주키니 면과 바질 페스토 3T, 올리브 오일 1T를 섞고 부드럽게 버무립니다.",
+                    "접시에 정갈하게 올리고 부순 피칸이나 마카다미아 넛츠를 가득 토핑하여 크런치하고 기름진 포만감을 완성합니다. (탄수 및 동물성 프리 디톡스 데이)"
+                ]
+            }
+        };
+
+        // Shopping lists with 1-serving base values.
+        const weeklyShoppingList = {
+            1: {
+                period: "6월 27일(토) ~ 28일(일)",
+                targetWeek: "1주차 (7/1 ~ 7/5)",
+                protein: [
+                    { name: "우삼겹 또는 차돌박이", amount: 175, unit: "g", note: "(1일, 5일 요리용)" },
+                    { name: "생연어 필렛", amount: 100, unit: "g", note: "(2일 요리용)" },
+                    { name: "대패 삼겹살", amount: 75, unit: "g", note: "(4일 요리용)" },
+                    { name: "백명란젓", amount: 0.5, unit: "개", note: "" }
+                ],
+                veg_fat: [
+                    { name: "청경채", amount: 1.5, unit: "송이", note: "" },
+                    { name: "아스파라거스", amount: 2, unit: "개", note: "" },
+                    { name: "브로콜리", amount: 0.25, unit: "송이", note: "" },
+                    { name: "양송이버섯", amount: 1.5, unit: "개", note: "" },
+                    { name: "컬리플라워 라이스", amount: 75, unit: "g", note: "" },
+                    { name: "아보카도", amount: 0.75, unit: "개", note: "" },
+                    { name: "셀러리", amount: 0.25, unit: "대", note: "" }
+                ],
+                oil: [
+                    { name: "들기름 (전통 압착식)", amount: null, unit: "1병", note: "" },
+                    { name: "들깨가루", amount: 15, unit: "g", note: "" },
+                    { name: "참기름", amount: 10, unit: "ml", note: "" },
+                    { name: "무염 목초 버터", amount: 50, unit: "g", note: "" },
+                    { name: "기(Ghee) 버터", amount: 20, unit: "g", note: "" },
+                    { name: "바질 페스토 (무가당)", amount: 30, unit: "g", note: "" },
+                    { name: "MCT 오일", amount: 10, unit: "ml", note: "" }
+                ]
+            },
+            2: {
+                period: "7월 4일(토) ~ 5일(일)",
+                targetWeek: "2주차 (7/6 ~ 7/12)",
+                protein: [
+                    { name: "대패삼겹살", amount: 175, unit: "g", note: "(6일, 8일 요리용)" },
+                    { name: "자숙 칵테일새우", amount: 5, unit: "마리", note: "(7일 요리용)" },
+                    { name: "닭다리살 정육", amount: 100, unit: "g", note: "(9일 요리용)" },
+                    { name: "달걀", amount: 5, unit: "알", note: "" },
+                    { name: "두꺼운 베이컨", amount: 1, unit: "줄", note: "" }
+                ],
+                veg_fat: [
+                    { name: "미나리", amount: 0.5, unit: "봉", note: "" },
+                    { name: "통마늘", amount: 1, unit: "통", note: "" },
+                    { name: "팽이버섯", amount: 0.5, unit: "봉", note: "" },
+                    { name: "시금치", amount: 0.25, unit: "단", note: "" },
+                    { name: "오이", amount: 1, unit: "개", note: "" },
+                    { name: "애호박", amount: 0.5, unit: "개", note: "" },
+                    { name: "루꼴라 및 로메인 믹스", amount: 0.5, unit: "팩", note: "" },
+                    { name: "아보카도", amount: 0.5, unit: "개", note: "" },
+                    { name: "숙주나물", amount: 0.5, unit: "봉", note: "" },
+                    { name: "잣", amount: 0.5, unit: "T", note: "" }
+                ],
+                oil: [
+                    { name: "엑스트라 버진 올리브 오일", amount: null, unit: "1병", note: "" },
+                    { name: "애플사이다 비네거", amount: 15, unit: "ml", note: "" },
+                    { name: "생크림", amount: 100, unit: "ml", note: "" },
+                    { name: "파마산 치즈가루", amount: 10, unit: "g", note: "" },
+                    { name: "모짜렐라 치즈", amount: 50, unit: "g", note: "" }
+                ]
+            },
+            3: {
+                period: "7월 11일(토) ~ 12일(일)",
+                targetWeek: "3주차 (7/13 ~ 7/19)",
+                protein: [
+                    { name: "소고기 다짐육", amount: 75, unit: "g", note: "(13일 요리용)" },
+                    { name: "대패삼겹살", amount: 150, unit: "g", note: "(14일, 18일 요리용)" },
+                    { name: "가리비 관자", amount: 3.5, unit: "개", note: "(15일 요리용)" },
+                    { name: "차돌박이", amount: 75, unit: "g", note: "(16일 요리용)" },
+                    { name: "생연어", amount: 100, unit: "g", note: "(19일 요리용)" }
+                ],
+                veg_fat: [
+                    { name: "가지", amount: 1, unit: "개", note: "" },
+                    { name: "씻은 묵은지", amount: 50, unit: "g", note: "" },
+                    { name: "두부", amount: 0.25, unit: "모", note: "" },
+                    { name: "어린잎 채소", amount: 0.5, unit: "줌", note: "" },
+                    { name: "건조 미역", amount: 5, unit: "g", note: "" },
+                    { name: "새송이버섯", amount: 0.5, unit: "개", note: "" },
+                    { name: "표고버섯", amount: 1, unit: "개", note: "" },
+                    { name: "미나리", amount: 0.5, unit: "봉", note: "" },
+                    { name: "시금치", amount: null, unit: "소량", note: "" }
+                ],
+                oil: [
+                    { name: "모짜렐라 치즈", amount: 50, unit: "g", note: "" },
+                    { name: "체다치즈", amount: 0.5, unit: "장", note: "" },
+                    { name: "기(Ghee) 버터", amount: 15, unit: "g", note: "" },
+                    { name: "생크림", amount: 50, unit: "ml", note: "" },
+                    { name: "바질 페스토", amount: 15, unit: "g", note: "" }
+                ]
+            },
+            4: {
+                period: "7월 18일(토) ~ 19일(일)",
+                targetWeek: "4주차 (7/20 ~ 7/26)",
+                protein: [
+                    { name: "차돌박이", amount: 175, unit: "g", note: "(20일, 25일 요리용)" },
+                    { name: "베이컨", amount: 1.5, unit: "줄", note: "(21일 요리용)" },
+                    { name: "달걀", amount: 5, unit: "알", note: "" },
+                    { name: "칵테일 새우", amount: 5, unit: "마리", note: "(22일 요리용)" },
+                    { name: "닭가슴살 또는 정육", amount: 100, unit: "g", note: "(23일 요리용)" }
+                ],
+                veg_fat: [
+                    { name: "숙주나물", amount: 100, unit: "g", note: "" },
+                    { name: "청경채", amount: 1, unit: "송이", note: "" },
+                    { name: "아보카도", amount: 0.75, unit: "개", note: "" },
+                    { name: "브로콜리", amount: 0.25, unit: "송이", note: "" },
+                    { name: "파프리카 빨강/노랑", amount: 0.5, unit: "개씩", note: "" },
+                    { name: "완숙 토마토", amount: 1, unit: "개", note: "" },
+                    { name: "오이", amount: 0.5, unit: "개", note: "" },
+                    { name: "마늘", amount: 0.5, unit: "통", note: "" },
+                    { name: "어린잎 채소, 팽이버섯", amount: 0.5, unit: "봉씩", note: "" },
+                    { name: "방울토마토", amount: null, unit: "소량", note: "" }
+                ],
+                oil: [
+                    { name: "올리브 오일", amount: 50, unit: "ml", note: "" },
+                    { name: "참기름, 레몬즙", amount: null, unit: "약간", note: "" },
+                    { name: "파마산 치즈가루", amount: 10, unit: "g", note: "" },
+                    { name: "바질 페스토", amount: 20, unit: "g", note: "" },
+                    { name: "모짜렐라 치즈", amount: 50, unit: "g", note: "" }
+                ]
+            },
+            5: {
+                period: "7월 25일(토) ~ 26일(일)",
+                targetWeek: "5주차 (7/27 ~ 7/31)",
+                protein: [
+                    { name: "돼지 앞다리살 또는 삼겹", amount: 75, unit: "g", note: "(27일 요리용)" },
+                    { name: "칵테일 새우", amount: 4, unit: "마리", note: "(28일 요리용)" },
+                    { name: "삼겹살 슬라이스", amount: 100, unit: "g", note: "(29일 요리용)" },
+                    { name: "손질 오징어 몸통", amount: 0.5, unit: "마리", note: "(30일 요리용)" }
+                ],
+                veg_fat: [
+                    { name: "가지", amount: 0.5, unit: "개", note: "" },
+                    { name: "대파", amount: 0.5, unit: "대", note: "" },
+                    { name: "컬리플라워 라이스", amount: 0.5, unit: "봉", note: "" },
+                    { name: "아스파라거스", amount: 2.5, unit: "개", note: "" },
+                    { name: "통마늘", amount: 0.5, unit: "통", note: "" },
+                    { name: "미나리", amount: 0.5, unit: "줌", note: "" },
+                    { name: "주키니 호박", amount: 0.5, unit: "개", note: "" },
+                    { name: "피칸 또는 마카다미아", amount: 0.5, unit: "T", note: "" }
+                ],
+                oil: [
+                    { name: "들기름, 버터", amount: null, unit: "기본양념", note: "" },
+                    { name: "카레가루 (설탕 무첨가)", amount: 10, unit: "g", note: "" },
+                    { name: "생크림", amount: 50, unit: "ml", note: "" },
+                    { name: "올리브 오일", amount: 30, unit: "ml", note: "" },
+                    { name: "바질 페스토", amount: 15, unit: "g", note: "" }
+                ]
+            }
+        };
+
+        let globalServings = 2; // Default 2 servings
+        let currentActiveWeek = 1;
+        let selectedDate = null;
+        let checkedShoppingItems = {}; // { 'week-category-index': boolean }
+
+        // Start Calendar Builder
+        window.onload = function() {
+            lucide.createIcons();
+            buildCalendar();
+            // Default select July 1st
+            selectRecipe(1);
+            setupShoppingLists();
+            detectActiveShoppingWeek();
+            updateServingsUI();
+        };
+
+        // Servings Control Logic
+        function updateServings(change) {
+            const newVal = globalServings + change;
+            if (newVal >= 1 && newVal <= 10) {
+                globalServings = newVal;
+                updateServingsUI();
+                
+                // Re-render current selections with updated servings
+                if (selectedDate) {
+                    selectRecipe(selectedDate);
+                }
+                selectShoppingWeek(currentActiveWeek);
+            }
+        }
+
+        function updateServingsUI() {
+            document.getElementById("serving-count-display").innerText = `${globalServings}인분`;
+            document.getElementById("ingredients-serving-tag").innerText = `${globalServings}인 기준`;
+            document.getElementById("shopping-serving-tag").innerText = `${globalServings}인 기준 수량`;
+        }
+
+        // Helper function to dynamically scale values and format decimals
+        function formatScaledAmount(amount) {
+            if (amount === undefined || amount === null) return '';
+            const scaled = amount * globalServings;
+            // Round to maximum of 2 decimal places to keep it clean (e.g. 0.24 * 3 -> 0.72)
+            return Number(scaled.toFixed(2)).toString();
+        }
+
+        // Determine current week in 2026 July based on dates.
+        function detectActiveShoppingWeek() {
+            selectShoppingWeek(1);
+        }
+
+        function buildCalendar() {
+            const calendarDays = document.getElementById("calendar-days");
+            calendarDays.innerHTML = "";
+
+            // July 2026 starts on Wednesday (offset = 3 days: Sun=0, Mon=1, Tue=2, Wed=3)
+            const startOffset = 3;
+            const totalDays = 31;
+
+            // Render Empty Days before 1st
+            for (let i = 0; i < startOffset; i++) {
+                const emptyCell = document.createElement("div");
+                emptyCell.className = "bg-gray-50/40 rounded-2xl h-16 sm:h-24 border border-transparent";
+                calendarDays.appendChild(emptyCell);
+            }
+
+            // Render 1 to 31
+            for (let day = 1; day <= totalDays; day++) {
+                const dayOfWeek = (day + startOffset - 1) % 7; // 0=Sun, 5=Fri, 6=Sat
+                const recipe = recipes[day];
+                const isFriday = dayOfWeek === 5;
+                const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
+
+                // Create Card Element
+                const dayCard = document.createElement("button");
+                dayCard.id = `day-${day}`;
+                dayCard.onclick = () => selectRecipe(day);
+
+                // Styling logic based on diet category
+                let bgStyle = "bg-emerald-50/50 hover:bg-emerald-100/70 border-emerald-100";
+                let textStyle = "text-emerald-900";
+                let dateBadgeStyle = "bg-emerald-200/50 text-emerald-800";
+
+                if (isFriday) {
+                    bgStyle = "bg-amber-50 hover:bg-amber-100 border-amber-200";
+                    textStyle = "text-amber-900";
+                    dateBadgeStyle = "bg-amber-200 text-amber-950";
+                } else if (isWeekend) {
+                    bgStyle = "bg-slate-50 hover:bg-slate-100 border-slate-200";
+                    textStyle = "text-slate-800";
+                    dateBadgeStyle = "bg-slate-200/60 text-slate-700";
+                }
+
+                dayCard.className = `p-2 sm:p-3 rounded-2xl border text-left flex flex-col justify-between h-20 sm:h-28 transition-all duration-200 hover:shadow-md outline-none ${bgStyle}`;
+
+                // Content
+                dayCard.innerHTML = `
+                    <div class="flex justify-between items-center w-full mb-1">
+                        <span class="text-xs sm:text-sm font-bold rounded-md px-1.5 py-0.5 ${dateBadgeStyle}">
+                            ${day}
+                        </span>
+                        ${isFriday ? `<span class="text-[9px] font-bold text-amber-800 px-1 bg-amber-200/60 rounded">디톡스</span>` : ''}
+                    </div>
+                    <div class="text-[10px] sm:text-xs font-bold truncate w-full ${textStyle}">
+                        ${recipe ? recipe.title : '메뉴 준비 중'}
+                    </div>
+                    <div class="text-[9px] text-gray-400 mt-auto flex items-center justify-between w-full">
+                        <span>${recipe ? recipe.time : '0분'}</span>
+                        <span class="text-[8px] text-emerald-700 font-semibold">${getWeekNumber(day)}주차 식단</span>
+                    </div>
+                `;
+
+                calendarDays.appendChild(dayCard);
+            }
+        }
+
+        // Get week number 1-5 for July 2026
+        function getWeekNumber(day) {
+            if (day <= 5) return 1;
+            if (day <= 12) return 2;
+            if (day <= 19) return 3;
+            if (day <= 26) return 4;
+            return 5;
+        }
+
+        function getDayOfWeekName(day) {
+            const startOffset = 3;
+            const dayOfWeek = (day + startOffset - 1) % 7;
+            const names = ["일", "월", "화", "수", "목", "금", "토"];
+            return names[dayOfWeek];
+        }
+
+        // Select and render a specific recipe
+        function selectRecipe(day) {
+            // Remove active style from previous day
+            if (selectedDate) {
+                const prevCard = document.getElementById(`day-${selectedDate}`);
+                if (prevCard) prevCard.classList.remove("ring-4", "ring-teal-400", "scale-[1.02]", "shadow-lg");
+            }
+
+            selectedDate = day;
+            const activeCard = document.getElementById(`day-${day}`);
+            if (activeCard) {
+                activeCard.classList.add("ring-4", "ring-teal-400", "scale-[1.02]", "shadow-lg");
+            }
+
+            const recipe = recipes[day];
+            if (!recipe) return;
+
+            document.getElementById("recipe-placeholder").classList.add("hidden");
+            const content = document.getElementById("recipe-content");
+            content.classList.remove("hidden");
+
+            // Fill details
+            const dateStr = `7월 ${day}일 (${getDayOfWeekName(day)})`;
+            document.getElementById("recipe-date").innerText = dateStr;
+            document.getElementById("recipe-title").innerText = recipe.title;
+            document.getElementById("recipe-time").innerText = recipe.time;
+            document.getElementById("recipe-difficulty").innerText = recipe.difficulty;
+            document.getElementById("recipe-keto").innerText = recipe.ketoScore;
+
+            // Update Nutrition Board
+            renderNutrition(recipe.nutrition);
+
+            // Recipe Category Badge
+            const badge = document.getElementById("recipe-badge");
+            if (recipe.isFriday) {
+                badge.innerText = "금요 디톡스 (무정육)";
+                badge.className = "text-[10px] font-bold px-2 py-1 rounded text-amber-900 bg-amber-100 border border-amber-200";
+            } else {
+                badge.innerText = "단백질·지방 집중식";
+                badge.className = "text-[10px] font-bold px-2 py-1 rounded text-emerald-900 bg-emerald-100 border border-emerald-200";
+            }
+
+            // Render Scaled Ingredients
+            const ingrUl = document.getElementById("recipe-ingredients");
+            ingrUl.innerHTML = "";
+            recipe.ingredients.forEach(ing => {
+                const li = document.createElement("li");
+                li.className = "flex items-center gap-1.5 py-0.5 truncate";
+                
+                const displayAmount = ing.amount !== null ? `${formatScaledAmount(ing.amount)}${ing.unit}` : ing.unit;
+                li.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 shrink-0"></i> <span class="font-medium">${ing.name}</span> <span class="text-emerald-700 font-bold ml-auto text-[11px]">${displayAmount}</span>`;
+                ingrUl.appendChild(li);
+            });
+
+            // Render Steps
+            const stepsOl = document.getElementById("recipe-steps");
+            stepsOl.innerHTML = "";
+            recipe.steps.forEach((step, idx) => {
+                const li = document.createElement("li");
+                li.className = "flex gap-2 items-start";
+                li.innerHTML = `
+                    <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                        ${idx + 1}
+                    </span>
+                    <p class="flex-1 text-gray-700">${step}</p>
+                `;
+                stepsOl.appendChild(li);
+            });
+
+            // Update Video Link
+            const query = `키토제닉 ${recipe.title} 레시피`;
+            const videoLink = document.getElementById("recipe-video-link");
+            videoLink.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`;
+
+            // Create newly added icons
+            lucide.createIcons();
+
+            // Auto-switch to Recipe Tab on Mobile to show the clicked content
+            if (window.innerWidth < 1024) {
+                switchTab('recipe');
+            }
+        }
+
+        // Render Nutrition Bars with precise percentage calculations
+        function renderNutrition(nutrition) {
+            document.getElementById("recipe-kcal").innerText = `${nutrition.kcal} kcal`;
+            document.getElementById("recipe-carb").innerText = `${nutrition.carb}g`;
+            document.getElementById("recipe-protein").innerText = `${nutrition.protein}g`;
+            document.getElementById("recipe-fat").innerText = `${nutrition.fat}g`;
+
+            // Calculate calorie-based macronutrient ratios
+            // Carbs: 4kcal/g, Protein: 4kcal/g, Fat: 9kcal/g
+            const carbCal = nutrition.carb * 4;
+            const proteinCal = nutrition.protein * 4;
+            const fatCal = nutrition.fat * 9;
+            const totalCal = carbCal + proteinCal + fatCal;
+
+            const carbPct = Math.round((carbCal / totalCal) * 100);
+            const proteinPct = Math.round((proteinCal / totalCal) * 100);
+            const fatPct = Math.round((fatCal / totalCal) * 100);
+
+            // Apply widths to Tailwind elements smoothly
+            document.getElementById("recipe-carb-bar").style.width = `${carbPct}%`;
+            document.getElementById("recipe-protein-bar").style.width = `${proteinPct}%`;
+            document.getElementById("recipe-fat-bar").style.width = `${fatPct}%`;
+
+            // Update percentages on names
+            document.getElementById("recipe-carb").innerText = `${nutrition.carb}g (${carbPct}%)`;
+            document.getElementById("recipe-protein").innerText = `${nutrition.protein}g (${proteinPct}%)`;
+            document.getElementById("recipe-fat").innerText = `${nutrition.fat}g (${fatPct}%)`;
+        }
+
+        // Tab Switching Logic
+        function switchTab(tab) {
+            const recipeBtn = document.getElementById("tab-recipe-btn");
+            const shopBtn = document.getElementById("tab-shop-btn");
+            const recipePanel = document.getElementById("panel-recipe");
+            const shopPanel = document.getElementById("panel-shop");
+
+            if (tab === 'recipe') {
+                recipeBtn.className = "flex-1 py-2.5 px-3 text-sm font-semibold rounded-xl transition flex justify-center items-center gap-2 bg-white text-emerald-800 shadow-sm";
+                shopBtn.className = "flex-1 py-2.5 px-3 text-sm font-semibold rounded-xl transition flex justify-center items-center gap-2 text-gray-600 hover:text-gray-900";
+                recipePanel.classList.remove("hidden");
+                shopPanel.classList.add("hidden");
+            } else {
+                shopBtn.className = "flex-1 py-2.5 px-3 text-sm font-semibold rounded-xl transition flex justify-center items-center gap-2 bg-white text-emerald-800 shadow-sm";
+                recipeBtn.className = "flex-1 py-2.5 px-3 text-sm font-semibold rounded-xl transition flex justify-center items-center gap-2 text-gray-600 hover:text-gray-900";
+                shopPanel.classList.remove("hidden");
+                recipePanel.classList.add("hidden");
+                // Clear notification badge
+                document.getElementById("shop-alert-badge").classList.add("hidden");
+            }
+        }
+
+        // Shopping list week selection
+        function selectShoppingWeek(week) {
+            currentActiveWeek = week;
+
+            // Highlight button
+            for (let i = 1; i <= 5; i++) {
+                const btn = document.getElementById(`week-btn-${i}`);
+                if (i === week) {
+                    btn.className = "py-2 text-xs font-bold rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-800 transition";
+                } else {
+                    btn.className = "py-2 text-xs font-bold rounded-xl border border-gray-100 bg-white text-gray-600 transition hover:bg-gray-50";
+                }
+            }
+
+            // Fill Shopping List
+            const listData = weeklyShoppingList[week];
+            if (!listData) return;
+
+            document.getElementById("shopping-period-dates").innerHTML = `${listData.period} <span class="block text-[10px] text-gray-400 font-normal mt-0.5">${listData.targetWeek} 저녁식단 전용</span>`;
+
+            renderSubShoppingList("shop-list-protein", listData.protein, 'protein', week);
+            renderSubShoppingList("shop-list-veg-fat", listData.veg_fat, 'veg_fat', week);
+            renderSubShoppingList("shop-list-oil", listData.oil, 'oil', week);
+        }
+
+        function renderSubShoppingList(elementId, items, category, week) {
+            const container = document.getElementById(elementId);
+            container.innerHTML = "";
+
+            items.forEach((item, idx) => {
+                const key = `${week}-${category}-${idx}`;
+                const isChecked = checkedShoppingItems[key] || false;
+
+                const wrapper = document.createElement("label");
+                wrapper.className = `flex items-start gap-2.5 p-2.5 rounded-xl border transition-all duration-150 cursor-pointer ${isChecked ? 'bg-gray-50 border-gray-100 text-gray-400 line-through' : 'bg-white border-gray-100 hover:border-emerald-200 hover:bg-emerald-50/10'}`;
+                
+                const displayAmount = item.amount !== null ? `${formatScaledAmount(item.amount)}${item.unit}` : item.unit;
+                const noteTag = item.note ? `<span class="text-[10px] text-gray-400 font-normal ml-1.5">${item.note}</span>` : '';
+
+                wrapper.innerHTML = `
+                    <input type="checkbox" onchange="toggleShoppingItem('${key}', this)" ${isChecked ? 'checked' : ''} class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-gray-300 mt-0.5">
+                    <div class="flex justify-between items-center w-full">
+                        <span class="text-xs font-medium">${item.name} ${noteTag}</span>
+                        <span class="text-xs font-bold text-emerald-800 shrink-0 ml-2">${displayAmount}</span>
+                    </div>
+                `;
+
+                container.appendChild(wrapper);
+            });
+        }
+
+        function toggleShoppingItem(key, checkbox) {
+            checkedShoppingItems[key] = checkbox.checked;
+            
+            // Re-render current shopping week selection to apply styling
+            selectShoppingWeek(currentActiveWeek);
+        }
+
+        function resetCurrentWeekShoppingChecklist() {
+            // Uncheck all item keys for this week
+            const prefix = `${currentActiveWeek}-`;
+            Object.keys(checkedShoppingItems).forEach(key => {
+                if (key.startsWith(prefix)) {
+                    checkedShoppingItems[key] = false;
+                }
+            });
+            selectShoppingWeek(currentActiveWeek);
+        }
+
+        function setupShoppingLists() {
+            // Pre-seed some items checked to make it interactive/natural
+            checkedShoppingItems["1-protein-0"] = true;
+            checkedShoppingItems["1-veg_fat-1"] = true;
+        }
+
+        // Just empty functions for the UI button wrappers to avoid console errors
+        function changeMonth(direction) {
+            // Disabled since user requested 1 month specific menu
+        }
+    </script>
+</body>
+</html>
